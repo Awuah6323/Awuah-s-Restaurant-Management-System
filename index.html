@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Awuah's Restaurant </title>
+    <link rel="icon" type="image/x-icon" href="images/logo.jpg">
+    <link rel="stylesheet" href="bootstrap-5.0.2-dist/bootstrap-5.0.2-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+        /* Remove space between navbar and hero section */
+        body, html {
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar */
+        .navbar {
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            transition: all .4s ease;
+        }
+
+        /* Hero Section with Rolling Slideshow */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .hero-slideshow {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            transition: transform 2s cubic-bezier(.22, 1, .36, 1);
+        }
+        .hero-slideshow img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            flex: 0 0 100%;
+        }
+        /* Dark overlay on hero images */
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.35) 50%, rgba(0,0,0,.7) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+        .hero-section-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            text-align: center;
+            color: white;
+            padding: 60px 0;
+        }
+        .hero-section-content h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 4rem;
+            font-weight: 700;
+            text-shadow: 0 4px 30px rgba(0,0,0,.5);
+            margin-bottom: 1rem;
+            animation: fadeInUp .8s cubic-bezier(.22,1,.36,1) forwards;
+        }
+        .hero-section-content .lead {
+            font-size: 1.3rem;
+            font-weight: 300;
+            opacity: .9;
+            text-shadow: 0 2px 10px rgba(0,0,0,.3);
+            animation: fadeInUp .8s cubic-bezier(.22,1,.36,1) .15s forwards;
+            opacity: 0;
+        }
+        .hero-section-content .btn {
+            animation: fadeInUp .8s cubic-bezier(.22,1,.36,1) .3s forwards;
+            opacity: 0;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Sections */
+        section {
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+            padding: 80px 0;
+            position: relative;
+        }
+        section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(13,13,13,.85);
+            z-index: 0;
+        }
+        section .container { position: relative; z-index: 1; }
+
+        /* Features */
+        #features .card {
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+        }
+        #features .card-img-top {
+            height: 280px;
+            object-fit: cover;
+            transition: transform .6s cubic-bezier(.22,1,.36,1);
+        }
+        #features .card:hover .card-img-top {
+            transform: scale(1.08);
+        }
+        #features .card-body {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,.85));
+            padding: 2rem 1.5rem 1.5rem;
+        }
+        #features .card-title {
+            color: #fff;
+            font-size: 1.3rem;
+        }
+        #features .card-text {
+            color: rgba(255,255,255,.7);
+        }
+
+        /* About */
+        #about {
+            background-image: none;
+            background-color: #111;
+        }
+        #about::before { background: none; }
+        #about .img-fluid {
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,.4);
+        }
+        #about p {
+            font-size: 1.15rem;
+            color: #ccc;
+            line-height: 1.9;
+        }
+        .about-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .about-stat {
+            text-align: center;
+        }
+        .about-stat h3 {
+            color: #c8a96e;
+            font-size: 2rem;
+            margin: 0;
+        }
+        .about-stat p {
+            color: #999;
+            font-size: .85rem;
+            margin: 0;
+        }
+
+        /* Contact */
+        #contact { color: white; }
+        #contact label { color: #ccc; }
+        .contact-details {
+            background: rgba(200,169,110,.06);
+            border: 1px solid rgba(200,169,110,.15);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+        .contact-details h4 {
+            color: #c8a96e;
+            font-family: 'Playfair Display', serif;
+        }
+        .contact-details p { color: #ccc; font-size: 1rem; }
+        .contact-details a { color: #c8a96e; }
+
+        /* Footer */
+        footer { padding: 2rem 0; }
+
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #c8a96e;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+        }
+
+        /* Scroll to Top */
+        .btn-scroll-up {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #c8a96e, #a78b55);
+            color: #0d0d0d;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(200,169,110,.3);
+            z-index: 1000;
+            transition: all .3s ease;
+        }
+        .btn-scroll-up:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(200,169,110,.45);
+        }
+
+        @media (max-width: 768px) {
+            .hero-section-content h1 { font-size: 2.4rem; }
+            .hero-section-content .lead { font-size: 1rem; }
+            #features .card-img-top { height: 200px; }
+            .about-stats { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <a class="navbar-brand" href="#"> Awuah's Restaurant</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Rolling Slideshow -->
+    <section id="home" class="hero-section">
+        <div class="hero-slideshow">
+            <img src="images/1.jpg" alt="Slide 1">
+            <img src="images/2.jpg" alt="Slide 2">
+            <img src="images/3.jpg" alt="Slide 3">
+            <img src="images/4.jpg" alt="Slide 4">
+            <img src="images/5.jpg" alt="Slide 5">
+            <img src="images/6.jpg" alt="Slide 6">
+            <img src="images/7.jpg" alt="Slide 7">
+            <img src="images/8.jpg" alt="Slide 8">
+        </div>
+        <div class="hero-section-content">
+            <div class="container">
+                <h1 class="display-4">Welcome to Awuah's Restaurant</h1>
+                <p class="lead">Experience the finest dining with us.</p>
+                <a class="btn btn-primary btn-lg" href="register.php" role="button">Get Started</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Features</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card mb-4">
+                        <img src="images/menu.jpg" class="card-img-top" alt="Menu">
+                        <div class="card-body">
+                            <h5 class="card-title">Delicious Menu</h5>
+                            <p class="card-text">Explore our wide variety of cuisines and enjoy the best dining experience.</p>
+                            <a href="menu.php" class="btn btn-primary">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card mb-4">
+                        <img src="images/table reservation.jpg" class="card-img-top" alt="Reservations">
+                        <div class="card-body">
+                            <h5 class="card-title">Table Reservations</h5>
+                            <p class="card-text">Make reservations easily through our online platform.</p>
+                            <a href="reservation.php" class="btn btn-primary" onclick="redirectToWelcomeIfNotSignedIn(event)">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+            <div class="row align-items-center">
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <img src="images/about.jpg" class="img-fluid" alt="About Us">
+                </div>
+                <div class="col-md-6">
+                    <p>At Awuah's Restaurant, we pride ourselves on providing a top-notch dining experience. With our diverse menu crafted by world-class chefs and excellent service, we ensure that every visit is memorable.</p>
+                    <p>From farm-fresh ingredients to exquisite presentations, every dish tells a story of passion and excellence.</p>
+                    <div class="about-stats">
+                        <div class="about-stat">
+                            <h3>15+</h3>
+                            <p>Years Experience</p>
+                        </div>
+                        <div class="about-stat">
+                            <h3>50+</h3>
+                            <p>Menu Items</p>
+                        </div>
+                        <div class="about-stat">
+                            <h3>10K+</h3>
+                            <p>Happy Customers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="contact-details">
+                        <h4>Contact Details</h4>
+                        <p><strong>Address:</strong> Asasetre,Opposite NeverRush Washing Bay, GP 145</p>
+                        <p><strong>Phone:</strong> <a href="tel:0241981015">0241-981-015</a></p>
+                        <p><strong>Email:</strong> <a href="mailto:fosuprince5723@gmail.com">fosuprince5723@gmail.com</a></p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" class="form-control" id="name" placeholder="Enter your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" class="form-control" id="email" placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea class="form-control" id="message" rows="4" placeholder="Your message"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scroll to Top Button -->
+    <div class="btn-scroll-up">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <h5 style="color:#c8a96e; font-family:'Playfair Display',serif;">Awuah's Restaurant</h5>
+                    <p style="font-size:.85rem;">Experience the finest dining with us since 2009.</p>
+                </div>
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <h6 style="color:#c8a96e;">Quick Links</h6>
+                    <a href="#features" style="display:block; font-size:.85rem;">Features</a>
+                    <a href="#about" style="display:block; font-size:.85rem;">About Us</a>
+                    <a href="#contact" style="display:block; font-size:.85rem;">Contact</a>
+                </div>
+                <div class="col-md-4">
+                    <h6 style="color:#c8a96e;">Follow Us</h6>
+                    <div style="display:flex; gap:1rem; justify-content:center; margin-top:.5rem;">
+                        <a href="#" style="font-size:1.2rem;"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="font-size:1.2rem;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="font-size:1.2rem;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="font-size:1.2rem;"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr style="border-color: rgba(200,169,110,.15); margin: 1.5rem 0 1rem;">
+            <p class="text-center" style="font-size:.8rem;">&copy; 2024 Awuah's Restaurant. All Rights Reserved. <a href="#">Privacy Policy</a></p>
+        </div>
+    </footer>
+
+    <script>
+        const slideshow = document.querySelector('.hero-slideshow');
+        let currentSlide = 0;
+        const totalSlides = document.querySelectorAll('.hero-slideshow img').length;
+
+        // Clone the first slide and append it at the end to make the transition seamless
+        const firstSlideClone = document.querySelector('.hero-slideshow img').cloneNode(true);
+        slideshow.appendChild(firstSlideClone);
+
+        setInterval(() => {
+            currentSlide++;
+            slideshow.style.transition = 'transform 2s ease'; // Slower transition of 2 seconds
+            slideshow.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+            // When reaching the last slide (including the clone), reset to the start
+            if (currentSlide === totalSlides) {
+                setTimeout(() => {
+                    slideshow.style.transition = 'none'; // Disable transition temporarily
+                    slideshow.style.transform = 'translateX(0)';
+                    currentSlide = 0;
+                }, 2000); // Wait for the transition to complete before resetting
+            }
+        }, 5000); // Change slide every 5 seconds
+
+        // Scroll to Top Button functionality
+        const scrollUpBtn = document.querySelector('.btn-scroll-up');
+
+        scrollUpBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Show the button when scrolling down a bit
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollUpBtn.style.display = 'flex';
+            } else {
+                scrollUpBtn.style.display = 'none';
+            }
+        });
+
+        function redirectToWelcomeIfNotSignedIn(event) {
+            const isSignedIn = false; // Replace with actual logic to check if the user is signed in
+            if (!isSignedIn) {
+                event.preventDefault();
+                window.location.href = 'welcome.html';
+            }
+        }
+
+        // Security: Prevent clickjacking by setting X-Frame-Options
+        if (window.top !== window.self) {
+            document.body.innerHTML = '';
+            alert('This website cannot be embedded in an iframe.');
+        }
+
+        // Security: Content Security Policy (CSP) enforcement
+        const metaCSP = document.createElement('meta');
+        metaCSP.httpEquiv = 'Content-Security-Policy';
+        metaCSP.content = "default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' https://cdnjs.cloudflare.com; img-src 'self' data:;";
+        document.head.appendChild(metaCSP);
+
+        // Security: Input sanitization example
+        function sanitizeInput(input) {
+            const temp = document.createElement('div');
+            temp.textContent = input;
+            return temp.innerHTML;
+        }
+
+        // Example usage of sanitization
+        const userInput = '<script>alert(1)<\/script>'; // Example malicious input
+        console.log('Sanitized Input:', sanitizeInput(userInput));
+    </script>
+
+    <script src="bootstrap-5.0.2-dist/bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+<!--  -->

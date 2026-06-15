@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Awuah Restaurant</title>
+    <link rel="icon" type="image/x-icon" href="images/logo.jpg">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link href='https://fonts.googleapis.com/css?family=Poppins' rel='stylesheet'>
+    <style>
+        html, body {
+            height: auto;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        .navbar {
+            background: rgba(13,13,13,.92) !important;
+            backdrop-filter: blur(18px) saturate(1.6);
+            -webkit-backdrop-filter: blur(18px) saturate(1.6);
+            border-bottom: 1px solid rgba(200,169,110,.15);
+        }
+        .navbar-brand {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            color: #c8a96e !important;
+            font-size: 1.4rem;
+        }
+        .nav-link {
+            color: #e8e8e8 !important;
+            font-weight: 500;
+            font-size: .85rem;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            transition: color .2s;
+        }
+        .nav-link:hover { color: #c8a96e !important; }
+
+        .welcome-section {
+            text-align: center;
+            padding: 60px 30px;
+            background: rgba(26,26,26,.75);
+            backdrop-filter: blur(20px) saturate(1.4);
+            -webkit-backdrop-filter: blur(20px) saturate(1.4);
+            border: 1px solid rgba(200,169,110,.15);
+            border-radius: 20px;
+            max-width: 850px;
+            color: #fff;
+            margin: 110px auto 40px;
+            box-shadow: 0 8px 40px rgba(0,0,0,.45);
+        }
+        .welcome-section h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: #c8a96e;
+            margin-bottom: .5rem;
+            text-shadow: 0 2px 20px rgba(200,169,110,.15);
+        }
+        .welcome-section > p {
+            font-size: 1.1rem;
+            color: #bbb;
+            margin-bottom: 2rem;
+        }
+
+        /* Action Cards Grid */
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin: 0 auto 1.5rem;
+            max-width: 700px;
+        }
+        .action-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .6rem;
+            padding: 1.5rem 1rem;
+            background: rgba(200,169,110,.06);
+            border: 1px solid rgba(200,169,110,.12);
+            border-radius: 14px;
+            text-decoration: none;
+            color: #e8e8e8;
+            transition: all .35s cubic-bezier(.22,1,.36,1);
+        }
+        .action-card:hover {
+            background: rgba(200,169,110,.12);
+            border-color: rgba(200,169,110,.3);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(200,169,110,.15);
+            color: #c8a96e;
+            text-decoration: none;
+        }
+        .action-card i {
+            font-size: 1.8rem;
+            color: #c8a96e;
+            transition: transform .3s;
+        }
+        .action-card:hover i {
+            transform: scale(1.15);
+        }
+        .action-card span {
+            font-weight: 600;
+            font-size: .85rem;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+        }
+
+        .divider-text {
+            color: #777;
+            font-size: .9rem;
+            margin: 1rem 0;
+        }
+
+        footer {
+            background: #0d0d0d;
+            border-top: 1px solid rgba(200,169,110,.15);
+            color: #999;
+            padding: 1.2rem;
+            text-align: center;
+            font-size: .85rem;
+        }
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(.5);
+        }
+        @media (max-width: 768px) {
+            .welcome-section h1 { font-size: 2.2rem; }
+            .welcome-section > p { font-size: .95rem; }
+            .action-grid { grid-template-columns: repeat(2, 1fr); gap: .8rem; }
+            .action-card { padding: 1.2rem .8rem; }
+        }
+        @media (max-width: 400px) {
+            .action-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <a class="navbar-brand" href="welcome.html">
+            Awuah Restaurant
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="view_profile.php">View Profile</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="logout.php">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    
+    <video class="video-background" autoplay muted loop aria-label="Background video of a restaurant">
+        <source src="images/4255506-uhd_4096_2160_25fps.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <div class="welcome-section">
+        <h1>Welcome to Awuah's Restaurant!</h1>
+        <p>Explore our menu, make a reservation, or manage your orders.</p>
+        <div class="action-grid">
+            <a href="menu.php" class="action-card">
+                <i class="fas fa-utensils"></i>
+                <span>View Menu</span>
+            </a>
+            <a href="reservation.php" class="action-card">
+                <i class="fas fa-calendar-check"></i>
+                <span>Reservation</span>
+            </a>
+            <a href="manage_orders.php" class="action-card">
+                <i class="fas fa-clipboard-list"></i>
+                <span>My Orders</span>
+            </a>
+            <a href="place_order.php" class="action-card">
+                <i class="fas fa-shopping-bag"></i>
+                <span>Place Order</span>
+            </a>
+        </div>
+        <p class="divider-text">You can also share your experience:</p>
+        <div class="action-grid" style="max-width:380px;">
+            <a href="submit_review.php" class="action-card">
+                <i class="fas fa-star"></i>
+                <span>Submit Review</span>
+            </a>
+            <a href="submit_feedback.php" class="action-card">
+                <i class="fas fa-comment-dots"></i>
+                <span>Feedback</span>
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Awuah Restaurant. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <!-- Authentication is handled server-side by PHP session checks -->
+</body>
+</html>
